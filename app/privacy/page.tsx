@@ -25,8 +25,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         For the purposes of the EU and UK General Data Protection Regulation
-        (&ldquo;GDPR&rdquo;), the data controller is [Your Company Legal Entity],
-        [registered address]. If you have any questions, contact us at{" "}
+        (&ldquo;GDPR&rdquo;), the data controller is Freely. If you have any questions, contact us at{" "}
         <a href="mailto:privacy@getfreely.app">privacy@getfreely.app</a>.
       </p>
 

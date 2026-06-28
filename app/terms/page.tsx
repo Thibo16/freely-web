@@ -15,7 +15,7 @@ export default function TermsPage() {
     <LegalLayout title="Terms of Service" lastUpdated="June 21, 2026">
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) are a binding agreement
-        between you and [Your Company Legal Entity] (&ldquo;FREELY,&rdquo;
+        between you and Freely (&ldquo;FREELY,&rdquo;
         &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) and govern your
         use of the FREELY mobile app and the website at getfreely.app (together,
         the &ldquo;Service&rdquo;). By accessing or using the Service, you agree to
