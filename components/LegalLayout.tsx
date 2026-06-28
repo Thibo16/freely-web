@@ -22,9 +22,9 @@ export function LegalLayout({
 }) {
   return (
     <div className="flex min-h-full flex-col bg-background">
-      <header className="border-b border-foreground/15">
+      <header className="border-b border-foreground/15 bg-[#F5F1E8]">
         <div className="mx-auto flex w-full max-w-prose items-center px-6 py-5">
-          <Wordmark className="text-xl" />
+          <Wordmark priority height={32} />
         </div>
       </header>
 

@@ -13,9 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://getfreely.app"),
   title: "FREELY",
   description:
     "Social scheduling and getaway planning. View your invite and share your availability.",
+  // Point every icon slot at the new square brand mark in /public. This
+  // explicit `icons` block overrides the legacy app/favicon.ico convention, so
+  // browser tabs, bookmarks, and iOS home-screen shortcuts all use icon.png.
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({

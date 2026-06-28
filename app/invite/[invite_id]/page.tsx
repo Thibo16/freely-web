@@ -110,6 +110,47 @@ export default async function InvitePage({ params }: PageProps) {
     );
   }
 
+  // A share invite points at EITHER an event or a group poll. Poll shares carry
+  // a `poll_id` and no event details. Web voting on polls isn't built yet (the
+  // `polls`/`poll_options` schema has no public read path and no display title),
+  // so for poll shares we render a branded "download to vote" card instead of
+  // the event RSVP form, which is the wrong interaction for a date poll.
+  // TODO(poll-web): add a `get_web_poll` RPC + a poll/group display name, then
+  // render the date-range options and a yes/no/maybe vote here.
+  const isPoll = Boolean(invite.poll_id) && !hasEventDetails(invite);
+
+  if (isPoll) {
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-col px-6 py-10">
+        <section className="rounded-card bg-surface p-6 shadow-sm ring-1 ring-border">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary-muted">
+            You&apos;re invited to vote
+          </p>
+
+          <h1 className="mt-2 text-3xl font-semibold leading-tight text-foreground">
+            {invite.host_name
+              ? `${invite.host_name} started a group poll`
+              : "You've been added to a group poll"}
+          </h1>
+
+          <p className="mt-4 text-muted-foreground">
+            The group is picking dates for a trip. Open FREELY to see the
+            proposed dates and cast your vote.
+          </p>
+
+          {/* Placeholder CTA — web voting isn't built yet, so we route people to
+              the app. Becomes a real vote panel once the poll RPC lands. */}
+          <a
+            href="#download"
+            className="mt-6 block w-full rounded-button bg-primary px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            Download FREELY to vote
+          </a>
+        </section>
+      </main>
+    );
+  }
+
   const dateLabel = formatDate(invite.event_date);
   const timeLabel = formatTimeWindow(invite);
   const showEventDetails = hasEventDetails(invite);

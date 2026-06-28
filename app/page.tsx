@@ -64,10 +64,12 @@ const STEPS: { n: string; dot: string; title: string; body: string }[] = [
 export default function Home() {
   return (
     <div className="flex min-h-full flex-col bg-background">
-      {/* Top bar — sits on a stark full-bleed rule. */}
-      <header className="border-b border-foreground/15">
+      {/* Top bar — bespoke wordmark on the warm beige brand bar, sitting on a
+          stark full-bleed rule. */}
+      <header className="border-b border-foreground/15 bg-[#F5F1E8]">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
-          <Wordmark className="text-xl" />
+          {/* Brand mark — eager-loaded since it's above the fold (LCP-adjacent). */}
+          <Wordmark priority height={32} />
           <a
             href="#download"
             className="text-sm font-semibold text-foreground underline decoration-2 underline-offset-4 transition-colors hover:text-primary"

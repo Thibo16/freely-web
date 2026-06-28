@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 px-6 py-10 sm:flex-row sm:justify-between">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Wordmark className="text-base" />
+          <Wordmark variant="text" className="text-base" />
           <span>© {year}</span>
         </div>
 
