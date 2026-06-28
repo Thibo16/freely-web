@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getWebInvite, type WebInvite } from "./event";
+import { getWebPoll } from "./poll";
 import { RsvpForm } from "@/components/RsvpForm";
+import { PollVoteForm } from "@/components/PollVoteForm";
 
 type PageProps = {
   // In Next.js 16, route `params` are async and must be awaited.
@@ -111,15 +113,15 @@ export default async function InvitePage({ params }: PageProps) {
   }
 
   // A share invite points at EITHER an event or a group poll. Poll shares carry
-  // a `poll_id` and no event details. Web voting on polls isn't built yet (the
-  // `polls`/`poll_options` schema has no public read path and no display title),
-  // so for poll shares we render a branded "download to vote" card instead of
-  // the event RSVP form, which is the wrong interaction for a date poll.
-  // TODO(poll-web): add a `get_web_poll` RPC + a poll/group display name, then
-  // render the date-range options and a yes/no/maybe vote here.
+  // a `poll_id` and no event details, so we render the date-poll voting flow
+  // instead of the event RSVP form (which is the wrong interaction for a poll).
+  // Poll details (proposed date ranges + host name) come from the `get_web_poll`
+  // RPC; `polls` has no display title, so the host name drives the heading.
   const isPoll = Boolean(invite.poll_id) && !hasEventDetails(invite);
 
   if (isPoll) {
+    const poll = await getWebPoll(inviteId);
+
     return (
       <main className="mx-auto flex w-full max-w-md flex-col px-6 py-10">
         <section className="rounded-card bg-surface p-6 shadow-sm ring-1 ring-border">
@@ -134,19 +136,29 @@ export default async function InvitePage({ params }: PageProps) {
           </h1>
 
           <p className="mt-4 text-muted-foreground">
-            The group is picking dates for a trip. Open FREELY to see the
-            proposed dates and cast your vote.
+            The group is picking dates for a trip. Let everyone know which dates
+            work for you.
           </p>
+        </section>
 
-          {/* Placeholder CTA — web voting isn't built yet, so we route people to
-              the app. Becomes a real vote panel once the poll RPC lands. */}
+        {/* Interactive date-poll voting (Client Component). If the poll can't be
+            resolved (deleted, or the share isn't really a poll), fall back to a
+            download CTA rather than an empty form. */}
+        {poll ? (
+          <PollVoteForm
+            inviteId={invite.invite_id}
+            options={poll.options}
+            guests={invite.guests}
+            hostName={invite.host_name}
+          />
+        ) : (
           <a
             href="#download"
             className="mt-6 block w-full rounded-button bg-primary px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-primary-hover"
           >
             Download FREELY to vote
           </a>
-        </section>
+        )}
       </main>
     );
   }
