@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * FREELY — "Earthy" theme (mobile app default)
+ * ---------------------------------------------
+ * Warm greens, off-white surfaces, and high-contrast dark text.
+ * These map the mobile app's design tokens onto Tailwind v4 utilities.
+ *
+ * Tailwind v4 reads theme tokens from the `@theme` block below. Every token
+ * here becomes a utility/variable, e.g. `--color-primary` -> `bg-primary`,
+ * `text-primary`, `border-primary`; `--radius-card` -> `rounded-card`.
+ */
+
+@theme {
+  /* --- Brand greens (Earthy) --- */
+  --color-primary: #4a6b4f; /* sage/forest green — primary actions, brand */
+  --color-primary-hover: #3d5942; /* darker on hover/press */
+  --color-primary-muted: #6d8a71; /* lighter green for secondary accents */
+  --color-primary-subtle: #e7eee8; /* tinted green background wash */
+
+  /* --- Surfaces & neutrals (off-white earth tones) --- */
+  --color-background: #f7f5ef; /* warm off-white app background */
+  --color-surface: #ffffff; /* cards / sheets */
+  --color-surface-muted: #efece3; /* subtle panels, input fills */
+  --color-border: #e2ddd1; /* hairline borders on warm surfaces */
+
+  /* --- Text (dark, high contrast) --- */
+  --color-foreground: #2b2a26; /* primary text — near-black, warm */
+  --color-muted-foreground: #6b675e; /* secondary/supporting text */
+
+  /* --- Traffic-light availability (RSVP) --- */
+  --color-free: #4a8a5c; /* Green  = Free */
+  --color-free-subtle: #e3f0e7;
+  --color-partial: #d99a2b; /* Orange = Partial */
+  --color-partial-subtle: #faf0db;
+  --color-busy: #c0492f; /* Red    = Busy */
+  --color-busy-subtle: #f8e3de;
+
+  /* --- Typography --- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* --- Radius tokens (rounded, friendly mobile feel) --- */
+  --radius-card: 1.25rem; /* 20px — cards / sheets */
+  --radius-button: 0.875rem; /* 14px — buttons / pills */
+  --radius-input: 0.75rem; /* 12px — inputs */
+
+  /* --- Spacing scale token (matches mobile 4pt grid; base stays 0.25rem) --- */
+  --spacing: 0.25rem;
+}
+
+/* Base element defaults, applied across every route via the root layout. */
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+ * Readable defaults for legal documents (Privacy / Terms), used via the
+ * `legal-doc` wrapper (see components/LegalLayout.tsx). Keeps the page markup
+ * to plain <h2>/<p>/<ul> while staying on the Earthy color tokens. Substitutes
+ * for the Tailwind Typography plugin, which isn't installed here.
+ */
+.legal-doc {
+  color: var(--color-foreground);
+  line-height: 1.7;
+}
+.legal-doc > * + * {
+  margin-top: 1rem;
+}
+.legal-doc h2 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+.legal-doc p,
+.legal-doc li {
+  color: var(--color-muted-foreground);
+}
+.legal-doc ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal-doc li + li {
+  margin-top: 0.5rem;
+}
+.legal-doc a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-doc a:hover {
+  color: var(--color-primary-hover);
+}

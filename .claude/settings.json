@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(awk -F= '/EXPO_PUBLIC_SUPABASE_ANON_KEY/{print length\\($2\\)}' .env.local)",
+      "Bash(awk -F= '/EXPO_PUBLIC_SUPABASE_ANON_KEY/{print gsub\\(/\\\\./,\".\",$2\\)}' .env.local)",
+      "Bash(grep -v -E '^\\\\.\\($|\\\\.$\\)')",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run dev)",
+      "Bash(break)",
+      "Bash(curl -s -A \"Slackbot-LinkExpanding 1.0\" \"http://localhost:3000/invite/11111111-1111-1111-1111-111111111111\" -o /tmp/invite_ok.html -w \"HTTP %{http_code}\\\\n\")",
+      "Read(//tmp/**)",
+      "PowerShell(npx tsc --noEmit)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:3000/\")",
+      "Bash(curl -s -A \"Slackbot 1.0\" \"http://localhost:3000/invite/33333333-3333-3333-3333-333333333333\" -o /tmp/c1.html -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s -A \"Slackbot 1.0\" \"http://localhost:3000/invite/44444444-4444-4444-4444-444444444444\" -o /tmp/c2.html -w \"HTTP %{http_code}\\\\n\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Bart\\Documents\\Freely\\freely-web\\freely-web7\\app\\invite\\[event_id]"
+    ]
+  }
+}
